@@ -182,6 +182,16 @@ commits = ["81553fa5d4a329d7d777251654bf6282f79b4f3b"]
 paths = ['''^src/gcs\.rs$''']
 
 [[allowlists]]
+description = "armature-mcp: made-up HMAC key in a JWT rejection test"
+condition = "AND"
+targetRules = ["generic-api-key"]
+commits = [
+  "4ba0fb7dab73009d0cf673e4b93c7e7e9e38a8fb",
+  "ab6ee7101711283704461d2c860b9da9d9db1de6",
+]
+paths = ['''^src/auth\.rs$''']
+
+[[allowlists]]
 description = "Generated build output of the docs site (rendered copies of docs/)"
 paths = [
   '''(^|/)web/dist/''',
