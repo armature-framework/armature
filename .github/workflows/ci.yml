@@ -832,11 +832,22 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
       - name: Scan the umbrella repository history
         run: ./gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 .
+      # Every crate is scanned before the job fails. Stopping at the first
+      # finding left the crates after it in the alphabet unscanned, and hid
+      # their findings until the first one was dealt with.
       - name: Scan every crate repository's history
         run: |
+          failed=()
           for dir in armature-*/; do
-            ./gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 "$dir"
+            echo "::group::gitleaks ${dir%/}"
+            ./gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 "$dir" \
+              || failed+=("${dir%/}")
+            echo "::endgroup::"
           done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "::error::gitleaks reported findings in: ${failed[*]}"
+            exit 1
+          fi
 
   # ============================================================================
   # FUZZ SMOKE (armature-h1)
