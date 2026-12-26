@@ -677,3 +677,8 @@ armature-toon = { path = "armature-toon" }
 armature-validation = { path = "armature-validation" }
 armature-webhooks = { path = "armature-webhooks" }
 armature-websocket = { path = "armature-websocket" }
+
+# armature-testkit is never published, so crates that use it in their tests
+# take it from git. Same reasoning as above: use the submodule here.
+[patch."https://github.com/armature-framework/armature-testkit"]
+armature-testkit = { path = "armature-testkit" }
