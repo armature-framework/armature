@@ -295,6 +295,24 @@ ports:
   - "127.0.0.1:5433:5432"  # Use 5433 on host, loopback only
 ```
 
+### Upgrading From Older Datastore Images
+
+The stacks and templates moved from PostgreSQL 16 to 18, Redis 7.4 to 8 and
+RabbitMQ 4.1 to 4.4. Volumes created by the old images are not upgraded for you.
+
+- **PostgreSQL**: 18 keeps its data under `/var/lib/postgresql/18/docker`, so
+  the volume is mounted at `/var/lib/postgresql` instead of
+  `/var/lib/postgresql/data`. A volume from 16 makes the container stop with an
+  error, except in `docker/full-stack`: there the old files sit in a `pgdata`
+  subdirectory, so 18 starts with an empty database next to them. To keep the
+  data, dump it with the old image (`pg_dumpall`) and restore it into a new
+  volume.
+- **RabbitMQ**: 4.1 cannot go straight to 4.4. Start the volume once on 4.2 and
+  run `rabbitmqctl enable_feature_flag all`, or remove it.
+- **Redis**: 8 reads 7.4's files; going back is not supported.
+
+`docker compose down -v` removes **all** volumes of a stack.
+
 ### Volume Permissions
 
 ```bash

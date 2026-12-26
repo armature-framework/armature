@@ -128,14 +128,13 @@ services:
   # PostgreSQL Primary
   # ============================================
   postgres-primary:
-    image: postgres:16.15-alpine3.24@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:18.6-alpine3.24@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
     environment:
       POSTGRES_USER: armature
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (openssl rand -hex 32)}
       POSTGRES_DB: armature
-      PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
-      - postgres_primary_data:/var/lib/postgresql/data
+      - postgres_primary_data:/var/lib/postgresql
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - ./postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
     command: postgres -c config_file=/etc/postgresql/postgresql.conf
@@ -154,14 +153,13 @@ services:
   # PostgreSQL "Replica" (standalone placeholder, not streaming-replicated)
   # ============================================
   postgres-replica:
-    image: postgres:16.15-alpine3.24@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:18.6-alpine3.24@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
     environment:
       POSTGRES_USER: armature
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (openssl rand -hex 32)}
       POSTGRES_DB: armature
-      PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
-      - postgres_replica_data:/var/lib/postgresql/data
+      - postgres_replica_data:/var/lib/postgresql
     depends_on:
       postgres-primary:
         condition: service_healthy
@@ -173,7 +171,7 @@ services:
   # Redis (Cache + Sessions)
   # ============================================
   redis:
-    image: redis:7.4.11-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:8.12.1-alpine@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434
     # The password is read from the environment inside the container rather
     # than interpolated into the command line by Compose.
     command:
@@ -200,7 +198,7 @@ services:
   # RabbitMQ (Message Queue)
   # ============================================
   rabbitmq:
-    image: rabbitmq:4.1.8-management-alpine@sha256:72b92455b387f14d44efa3b9b4553bae3d8d82cd515376712ae08d67fc9a7b0d
+    image: rabbitmq:4.4.0-management-alpine@sha256:5a0b568efe25b2f0f3bf22a63151aa78a74daea6bf821432010f776bc3050978
     environment:
       RABBITMQ_DEFAULT_USER: armature
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env (openssl rand -hex 32)}
