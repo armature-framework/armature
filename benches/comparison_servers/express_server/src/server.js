@@ -96,7 +96,7 @@ app.get('/users/:id', (req, res) => {
 
 // POST /api/users - Create user
 app.post('/api/users', (req, res) => {
-  const { name, email } = req.body;
+  const { name, email } = req.body ?? {};
 
   if (!name) {
     return res.status(400).json({ error: 'Name is required' });
@@ -113,7 +113,7 @@ app.post('/api/users', (req, res) => {
 // PUT /users/:id - Update user
 app.put('/users/:id', (req, res) => {
   const { id } = req.params;
-  const { name, email } = req.body;
+  const { name, email } = req.body ?? {};
 
   res.json({
     id: parseInt(id, 10),
@@ -160,7 +160,7 @@ app.get('/data', (req, res) => {
 
 // POST /data - Process data
 app.post('/data', (req, res) => {
-  const { items } = req.body;
+  const { items } = req.body ?? {};
 
   res.status(201).json({
     received: true,

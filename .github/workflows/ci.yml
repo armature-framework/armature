@@ -629,6 +629,21 @@ jobs:
       - name: cargo check http-benchmark bin
         run: cargo check --bin http-benchmark
 
+  # The Node and Go comparison servers get Dependabot PRs but had no check of
+  # any kind. This installs, builds and boots each one and requests it.
+  bench-servers:
+    name: Benchmark Comparison Servers (Node/Go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23'
+      - name: Build and boot every comparison server
+        run: ./scripts/check-bench-servers.sh
+
   # ============================================================================
   # TEMPLATE BUILDS
   #
