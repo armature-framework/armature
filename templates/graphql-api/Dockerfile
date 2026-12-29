@@ -16,7 +16,7 @@
 # 1.100.1 (>= this template's 1.100 MSRV) and Alpine 3.24, so a re-pushed tag
 # cannot silently change what you build. Bump both together (Dependabot's
 # "docker" ecosystem does this for you).
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:315132933502dc191eeb673883ed3d8ea89828d03f614c60b4fd7c1044c24620 AS chef
+FROM lukemathwalker/cargo-chef:0.1.79-rust-1.100.1-alpine3.24@sha256:ec2823bd8b0e182dd6c28ad14c6d54844ba1cb284069f1b56bef7d587c51c307 AS chef
 WORKDIR /app
 
 # -----------------------------------------------------------------------------
