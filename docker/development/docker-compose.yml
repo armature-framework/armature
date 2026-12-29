@@ -89,7 +89,7 @@ services:
   # Adminer - Database Admin UI
   # ============================================
   adminer:
-    image: adminer:6.1.2-standalone@sha256:251295c1cd51d3889f1c42ffa4864b24eeab51f0caf395cfe5bf4726c5ec9a2a
+    image: adminer:6.3.2-standalone@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
     ports:
       - "127.0.0.1:8080:8080"
     environment:
