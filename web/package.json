@@ -42,7 +42,7 @@
     "astro": "^7.5.3",
     "marked": "^18.4.1",
     "sanitize-html": "^2.18.2",
-    "tailswatch": "^1.7.0"
+    "tailswatch": "^1.8.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
