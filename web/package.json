@@ -35,14 +35,14 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/fira-code": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "astro": "^7.5.3",
-    "marked": "^18.4.1",
+    "marked": "^18.4.4",
     "sanitize-html": "^2.18.2",
-    "tailswatch": "^1.7.0"
+    "tailswatch": "^1.8.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

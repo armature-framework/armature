@@ -12,11 +12,11 @@
 # -----------------------------------------------------------------------------
 # Stage 1: Chef - Prepare dependency recipe
 # -----------------------------------------------------------------------------
-# Base images are pinned by exact tag AND digest: cargo-chef 0.1.78 on Rust
+# Base images are pinned by exact tag AND digest: cargo-chef 0.1.79 on Rust
 # 1.100.1 (>= this template's 1.100 MSRV) and Alpine 3.24, so a re-pushed tag
 # cannot silently change what you build. Bump both together (Dependabot's
 # "docker" ecosystem does this for you).
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.24@sha256:315132933502dc191eeb673883ed3d8ea89828d03f614c60b4fd7c1044c24620 AS chef
+FROM lukemathwalker/cargo-chef:0.1.79-rust-1.100.1-alpine3.24@sha256:ec2823bd8b0e182dd6c28ad14c6d54844ba1cb284069f1b56bef7d587c51c307 AS chef
 WORKDIR /app
 
 # -----------------------------------------------------------------------------
@@ -47,7 +47,7 @@ RUN cargo build --release --target x86_64-unknown-linux-musl --bin graphql-api
 # -----------------------------------------------------------------------------
 # Stage 4: Runtime - Minimal Alpine image
 # -----------------------------------------------------------------------------
-FROM alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6 AS runtime
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 
 WORKDIR /app
 

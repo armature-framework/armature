@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The Compose files in `docker/` and `templates/` move to PostgreSQL 18, Redis 8 and RabbitMQ 4.4. PostgreSQL 18 stores its data in a versioned directory, so its volume is now mounted at `/var/lib/postgresql`; volumes created by the old images are not upgraded (see `docker/README.md`). Redis 8 adds AGPLv3 to the RSALv2 / SSPLv1 choice that 7.4 had.
+- The Compose files in `docker/` and `templates/` move to PostgreSQL 19, Redis 8 and RabbitMQ 4.4. PostgreSQL 18 and later store their data in a versioned directory, so the volume is now mounted at `/var/lib/postgresql`; volumes created by the old images are not upgraded (see `docker/README.md`). Redis 8 adds AGPLv3 to the RSALv2 / SSPLv1 choice that 7.4 had.
 
 ## [0.10.0] - 2026-12-04
 
