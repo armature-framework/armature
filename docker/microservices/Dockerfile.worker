@@ -10,7 +10,7 @@
 #   docker/microservices/Dockerfile.worker
 #   docker/observability/Dockerfile.api
 #
-# Base images are pinned by exact tag AND digest (cargo-chef 0.1.78, Rust
+# Base images are pinned by exact tag AND digest (cargo-chef 0.1.79, Rust
 # 1.100.1 >= the 1.100 MSRV, Alpine 3.24), so a re-pushed tag cannot change
 # what gets built. Dependabot (docker ecosystem) proposes digest bumps.
 
